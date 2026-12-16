@@ -2,6 +2,9 @@
 
 Free internet radio player and stream recorder for Android. No ads.
 
+<img width="1024" height="1024" alt="icon" src="https://github.com/user-attachments/assets/663b8aad-27b5-48c0-873d-2e77de8b2dfe" />
+
+
 ## Features
 
 - Radio stations from all over the world, grouped by country (data from [Radio Browser](https://www.radio-browser.info/))

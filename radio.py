@@ -1824,7 +1824,7 @@ def ensure_dirs():
             default_playlist["id"] = "pl-embedded-russian-default"
             default_playlists = [default_playlist]
             if not default_playlist.get("stations"):
-                raise ValueError("Встроенный плейлист не содержит станций")
+                raise ValueError("The built-in playlist has no stations")
         except Exception as exc:
             print(f"Embedded playlist initialization failed: {exc}", flush=True)
             default_playlists = [
@@ -2176,7 +2176,7 @@ def fetch_onlineradios_catalog(country_code: str = "", limit: int = 20000, on_pr
 
         if payload is None:
             if not stations:
-                raise RuntimeError("OnlineRadios.app недоступен: " + " | ".join(last_errors[-3:]))
+                raise RuntimeError("OnlineRadios.app is unavailable: " + " | ".join(last_errors[-3:]))
             break
 
         if not payload:
@@ -2200,7 +2200,7 @@ def fetch_onlineradios_catalog(country_code: str = "", limit: int = 20000, on_pr
         break
 
     if not stations:
-        raise RuntimeError("OnlineRadios.app не вернул ни одной HTTPS-станции")
+        raise RuntimeError("OnlineRadios.app returned no HTTPS stations")
     return stations
 
 
@@ -2305,7 +2305,7 @@ def fetch_radio_browser_catalog(country_code: str = "", limit: int = 20000, on_p
     headers = {"User-Agent": "RADIO-WORLD-FREE/1.0 (RADIO-WORLD-FREE)"}
     hosts = _radio_browser_api_hosts()
     if not hosts:
-        raise RuntimeError("Не удалось обнаружить серверы Radio Browser (DNS)")
+        raise RuntimeError("Could not discover Radio Browser servers (DNS)")
 
     path = f"/json/stations/bycountrycodeexact/{country_code}" if country_code else "/json/stations/search"
     stations: list[dict] = []
@@ -2333,7 +2333,7 @@ def fetch_radio_browser_catalog(country_code: str = "", limit: int = 20000, on_p
                 response.raise_for_status()
                 candidate = response.json()
                 if not isinstance(candidate, list):
-                    raise ValueError("API вернул ответ не в формате списка")
+                    raise ValueError("The API returned an unexpected response")
                 raw = candidate
                 break
             except Exception as exc:
@@ -2358,7 +2358,7 @@ def fetch_radio_browser_catalog(country_code: str = "", limit: int = 20000, on_p
             if stations:
                 print("Partial catalog kept after mirror error: " + " | ".join(errors[-2:]), flush=True)
                 break
-            raise RuntimeError("Все зеркала Radio Browser недоступны: " + " | ".join(errors[-4:]))
+            raise RuntimeError("All Radio Browser mirrors are unavailable: " + " | ".join(errors[-4:]))
         if not raw:
             break
 
@@ -2421,7 +2421,7 @@ def group_by_genre(stations: list[dict]) -> dict[str, list[dict]]:
                 matched_genres.append(g.title())
         if not matched_genres:
             first_tag = tags_text.split(",")[0].strip() if tags_text else ""
-            matched_genres.append(first_tag.title() if first_tag else "Другое")
+            matched_genres.append(first_tag.title() if first_tag else "Other")
 
         for genre_name in matched_genres:
             key = st["stationuuid"]
@@ -2755,7 +2755,7 @@ class StreamRecorder:
                             details = "No FFmpeg diagnostic output."
                         print(f"REC: FFmpeg exited with code {return_code}: {details}", flush=True)
                         raise RuntimeError(
-                            f"FFmpeg завершился с кодом {return_code}. Подробности: {details.strip()}"
+                            f"FFmpeg exited with code {return_code}. Details: {details.strip()}"
                         )
                     if ffmpeg_log.exists():
                         ffmpeg_log.unlink(missing_ok=True)
@@ -3322,7 +3322,7 @@ def main(page: ft.Page):
         paypal_email = "Visioner60@gmail.com"
         # Shown in the Support dialog. Change these two lines when needed.
         APP_LICENSE = "GNU GPL v3.0"
-        GITHUB_URL = ""   # e.g. "https://github.com/<user>/<repo>" once uploaded
+        GITHUB_URL = "https://github.com/Visioner60kst/RADIO-WORLD-FREE-1"
         support_message_en = (
             "This app is free. You can support the author in developing the app, "
             "or simply say thank you.\n\n"
@@ -4918,7 +4918,7 @@ def main(page: ft.Page):
             # CupertinoTimerPicker reports the selected duration in seconds.
             selected_duration_seconds = 30 * 60
             selected_duration_text = ft.Text(
-                "30 минут",
+                "30 minutes",
                 size=14,
                 color=ft.Colors.GREY_400,
                 text_align=ft.TextAlign.CENTER,
@@ -4933,7 +4933,9 @@ def main(page: ft.Page):
                 hours, remainder = divmod(selected_duration_seconds, 3600)
                 minutes = remainder // 60
                 selected_duration_text.value = (
-                    f"{hours} ч {minutes} мин" if hours else f"{minutes} минут"
+                    f"{hours} h {minutes} min"
+                    if hours
+                    else f"{minutes} minute" + ("" if minutes == 1 else "s")
                 )
                 page.update()
 
@@ -4951,7 +4953,7 @@ def main(page: ft.Page):
             def start_timer(_ev=None):
                 minutes = selected_duration_seconds // 60
                 if minutes < 1:
-                    selected_duration_text.value = "Выберите время больше нуля"
+                    selected_duration_text.value = "Choose a time greater than zero"
                     page.update()
                     return
                 close_timer_dialog()
@@ -4968,7 +4970,7 @@ def main(page: ft.Page):
                     tight=True,
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                     controls=[
-                        ft.Text("Остановить воспроизведение через:"),
+                        ft.Text("Stop playback in:"),
                         timer_picker,
                         selected_duration_text,
                     ],
@@ -5923,4 +5925,4 @@ if __name__ == "__main__":
     elif hasattr(ft, "app"):
         ft.app(target=main)
     else:
-        raise RuntimeError("Не найдена функция запуска Flet (ft.run / ft.app)")
+        raise RuntimeError("Flet start function (ft.run / ft.app) not found")

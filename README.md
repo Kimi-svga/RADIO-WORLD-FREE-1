@@ -25,7 +25,7 @@ The native playback service lives in `packages/radio-media-session`.
 
 ## Support
 
-The app is free. If you like it, you can support the author via PayPal (see the heart/hands button in the app).
+The app is free. If you like it, you can support the author via PayPal (see the heart/hands button in the app). visioner60@gmail.com
 
 ## License
 

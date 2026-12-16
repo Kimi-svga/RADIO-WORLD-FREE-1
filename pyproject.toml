@@ -1,0 +1,50 @@
+[project]
+name = "radio-world-free-1"
+version = "1.0.0"
+description = "Free radio player and stream recorder without ads"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flet>=1.1.4,<1.2",
+    "flet-audio>=1.1.4,<1.2",
+    "radio-media-session",
+    "requests",
+]
+
+[tool.flet]
+org = "com.denistyazhkin.radioworldfree"
+product = "RADIO-WORLD-FREE - 1"
+company = "Denis Tyazhkin"
+copyright = "Copyright (c) 2026 Denis Tyazhkin"
+
+[tool.flet.app]
+path = "."
+module = "radio"
+
+[tool.flet.android]
+dependencies = ["radio-media-session"]
+permissions = [
+    "android.permission.INTERNET",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+    # Android 13+: without it the media notification (station name and
+    # play/pause/next/previous buttons) is never shown in the shade.
+    "android.permission.POST_NOTIFICATIONS",
+    # Lets the playback service keep the CPU/Wi-Fi awake with the screen off.
+    "android.permission.WAKE_LOCK",
+]
+
+[tool.flet.android.manifest_application]
+usesCleartextTraffic = "true"
+
+[tool.flet.extensions]
+flet_radio_media_session = "flet_radio_media_session.Extension"
+
+[tool.flet.dev_packages]
+radio-media-session = "packages/radio-media-session"
+
+[tool.uv.sources]
+radio-media-session = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/radio-media-session"]
